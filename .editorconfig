@@ -1,0 +1,26 @@
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 4
+
+[*.{csproj,props,targets,yml,yaml,json}]
+indent_size = 2
+
+[*.md]
+trim_trailing_whitespace = false
+max_line_length = 120
+
+# The library file keeps the byte-order mark it has had since 2021.
+[MicroExpressionEvaluator/MicroEx.cs]
+charset = utf-8-bom
+
+# Test data: one case per line, tabs between the columns, nothing rewritten by an editor.
+[MicroExpressionEvaluator.Tests/Data/*]
+indent_style = tab
+trim_trailing_whitespace = false
+insert_final_newline = unset

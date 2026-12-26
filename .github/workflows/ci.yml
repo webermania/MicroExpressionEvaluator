@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet build MicroExpressionEvaluator.sln -c Release
+      # On Windows the tests run twice: on .NET 10, and against the library's net472 build on the .NET Framework of the runner.
+      - run: dotnet test MicroExpressionEvaluator.Tests -c Release --no-build
+      - run: dotnet pack MicroExpressionEvaluator -c Release --no-build -o package
+        if: matrix.os == 'ubuntu-latest'
