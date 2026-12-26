@@ -1,0 +1,12 @@
+# Monthly pull requests for the pinned GitHub Actions and for the packages the test project uses.
+# The library itself has no dependencies.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+  - package-ecosystem: nuget
+    directory: /
+    schedule:
+      interval: monthly

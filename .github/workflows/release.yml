@@ -1,0 +1,64 @@
+name: Release
+
+# A tag such as v2.0.0 tests the code on Linux and Windows, then publishes the package on nuget.org and creates a
+# release with the files. nuget.org accepts the upload through a trusted publishing policy for this workflow file;
+# no API key is stored here.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  # The same as in ci.yml: on Windows the tests also run on .NET Framework.
+  test:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: 10.0.x
+      - name: The tag has to name the version in the project file
+        shell: bash
+        run: |
+          version=$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' MicroExpressionEvaluator/MicroExpressionEvaluator.csproj)
+          test "v$version" = "$GITHUB_REF_NAME" || { echo "tag $GITHUB_REF_NAME, project file $version"; exit 1; }
+      - run: dotnet build MicroExpressionEvaluator.sln -c Release
+      - run: dotnet test MicroExpressionEvaluator.Tests -c Release --no-build
+
+  publish:
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write   # create the release
+      id-token: write   # ask nuget.org for a key that is valid for one hour
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: 10.0.x
+      # Only the library is built in the job that may publish. "pack" also compares the package with 1.0.1.
+      - run: dotnet pack MicroExpressionEvaluator -c Release -o package
+      - name: Key from nuget.org
+        id: login
+        uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841 # v1.2.0
+        with:
+          user: webermania
+      - name: Publish on nuget.org (the symbol package next to it goes along)
+        run: dotnet nuget push package/*.nupkg --skip-duplicate --api-key "$NUGET_API_KEY" --source https://api.nuget.org/v3/index.json
+        env:
+          NUGET_API_KEY: ${{ steps.login.outputs.NUGET_API_KEY }}
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" package/* --verify-tag --title "$GITHUB_REF_NAME" \
+            --notes "What changed: see CHANGELOG.md. The package: https://www.nuget.org/packages/MicroExpressionEvaluator/${GITHUB_REF_NAME#v}"
