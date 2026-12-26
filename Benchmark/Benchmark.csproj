@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Measures this version against 1.0.4. How to run it: see the top of Program.cs. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\MicroExpressionEvaluator\MicroExpressionEvaluator.csproj" />
+    <!-- The code of 1.0.4, as the tests keep it, built for .NET Standard 2.0 like the library. -->
+    <ProjectReference Include="Earlier\Earlier.csproj" />
+    <Compile Remove="Earlier\**" />
+  </ItemGroup>
+
+</Project>

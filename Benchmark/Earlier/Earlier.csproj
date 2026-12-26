@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Version 1.0.4, built the way the library is built (.NET Standard 2.0), so that the benchmark
+       compares like with like. The code is the copy the tests keep. -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <LangVersion>8.0</LangVersion>
+    <AssemblyName>MicroExpressionEvaluator.Earlier</AssemblyName>
+    <RootNamespace>MicroExpressionEvaluator.Tests.Earlier</RootNamespace>
+    <IsPackable>false</IsPackable>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\..\MicroExpressionEvaluator.Tests\Earlier\MicroEx104.cs" Link="MicroEx104.cs" />
+  </ItemGroup>
+
+</Project>
