@@ -1,55 +1,45 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
-<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
-  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+<Project Sdk="Microsoft.NET.Sdk">
+
   <PropertyGroup>
+    <!-- netstandard2.0 serves current .NET; net472 gives .NET Framework projects a build of their own. -->
+    <TargetFrameworks>netstandard2.0;net472</TargetFrameworks>
     <LangVersion>8.0</LangVersion>
-    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
-    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
-    <ProjectGuid>{B0774D52-0C2D-4A96-8BBC-62638C8263FA}</ProjectGuid>
-    <OutputType>Library</OutputType>
-    <AppDesignerFolder>Properties</AppDesignerFolder>
     <RootNamespace>MicroExpressionEvaluator</RootNamespace>
     <AssemblyName>MicroExpressionEvaluator</AssemblyName>
-    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
-    <FileAlignment>512</FileAlignment>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <Deterministic>true</Deterministic>
+    <ContinuousIntegrationBuild Condition="'$(GITHUB_ACTIONS)' == 'true'">true</ContinuousIntegrationBuild>
+    <!-- "dotnet pack" compares the public types and members with package 1.0.1 and fails on a difference
+         that is not listed in CompatibilitySuppressions.xml. One is: PopulateExpressionVariable. -->
+    <EnablePackageValidation>true</EnablePackageValidation>
+    <PackageValidationBaselineVersion>1.0.1</PackageValidationBaselineVersion>
   </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
-    <DebugSymbols>true</DebugSymbols>
-    <DebugType>full</DebugType>
-    <Optimize>false</Optimize>
-    <OutputPath>bin\Debug\</OutputPath>
-    <DefineConstants>DEBUG;TRACE</DefineConstants>
-    <ErrorReport>prompt</ErrorReport>
-    <WarningLevel>4</WarningLevel>
-  </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
-    <DebugType>pdbonly</DebugType>
-    <Optimize>true</Optimize>
-    <OutputPath>bin\Release\</OutputPath>
-    <DefineConstants>TRACE</DefineConstants>
-    <ErrorReport>prompt</ErrorReport>
-    <WarningLevel>4</WarningLevel>
-  </PropertyGroup>
+
   <PropertyGroup>
-    <ApplicationIcon>xnor.ico</ApplicationIcon>
+    <PackageId>MicroExpressionEvaluator</PackageId>
+    <Version>2.0.0</Version>
+    <Title>MicroExpressionEvaluator</Title>
+    <Authors>Christopher Weber</Authors>
+    <Company>Webermania</Company>
+    <Copyright>© 2021-2026 Christopher Weber</Copyright>
+    <Description>Evaluates a logical expression given as text, such as 120.50 &gt;= 100 &amp;&amp; ("DE" == "DE" || "DE" == "AT"), to true or false. One C# file, no dependencies, no scripting engine: the text can compare values and nothing else.</Description>
+    <PackageTags>expression;evaluator;expression-evaluator;rules;rule-engine;business-rules;boolean;logic;condition;filter;netframework;netstandard</PackageTags>
+    <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/webermania/MicroExpressionEvaluator</PackageProjectUrl>
+    <PackageReleaseNotes>2.0.0: input such as "true)(" or deep nesting no longer ends the process; brackets and operators inside quoted text are read as text; one package for .NET Framework 4.7.2 and .NET Standard 2.0 (replaces MicroExpressionEvaluatorDotNetFramework); long lists are much faster. All changes: https://github.com/webermania/MicroExpressionEvaluator/blob/master/CHANGELOG.md</PackageReleaseNotes>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageIcon>xnor.png</PackageIcon>
+    <RepositoryUrl>https://github.com/webermania/MicroExpressionEvaluator</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
   </PropertyGroup>
+
   <ItemGroup>
-    <Reference Include="System" />
-    <Reference Include="System.Core" />
-    <Reference Include="System.Xml.Linq" />
-    <Reference Include="System.Data.DataSetExtensions" />
-    <Reference Include="Microsoft.CSharp" />
-    <Reference Include="System.Data" />
-    <Reference Include="System.Net.Http" />
-    <Reference Include="System.Xml" />
+    <None Include="..\README.md" Pack="true" PackagePath="\" />
+    <None Include="..\xnor.png" Pack="true" PackagePath="\" />
   </ItemGroup>
-  <ItemGroup>
-    <Compile Include="MicroEx.cs" />
-    <Compile Include="Properties\AssemblyInfo.cs" />
-  </ItemGroup>
-  <ItemGroup>
-    <Content Include="xnor.ico" />
-  </ItemGroup>
-  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+
 </Project>
