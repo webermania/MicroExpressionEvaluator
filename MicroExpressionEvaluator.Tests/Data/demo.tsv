@@ -1,0 +1,85 @@
+# The expressions of TestAndDemo/Program.cs: 74 that are valid and 10 that are not. Columns as in edge-cases.tsv.
+D001	"true"	True	True
+D002	"false"	False	False
+D003	"true == true"	True	True
+D004	"true == false"	False	False
+D005	"false == false"	True	True
+D006	"false == true"	False	False
+D007	"true != true"	False	False
+D008	"true != false"	True	True
+D009	"false != false"	False	False
+D010	"false != true"	True	True
+D011	"!true == !true"	True	True
+D012	"!true != true"	True	True
+D013	"!true != !false"	True	True
+D014	"true == true == true"	True	True
+D015	"true == true != true"	False	False
+D016	"true != true == true"	False	False
+D017	"true == true == false"	False	False
+D018	"true == true != false"	True	True
+D019	"true != true == false"	True	True
+D020	"true == false == true"	False	False
+D021	"true == false != true"	True	True
+D022	"true != false == true"	True	True
+D023	"false == true == true"	False	False
+D024	"false == true != true"	True	True
+D025	"false != true == true"	True	True
+D026	"false == true == false"	True	True
+D027	"false == true != false"	False	False
+D028	"false != true == false"	False	False
+D029	"false == false == false"	False	False
+D030	"false == false != false"	True	True
+D031	"false != false == false"	True	True
+D032	"false != false != false"	False	False
+D033	"false == false == false"	False	False
+D034	"true != true != true"	True	True
+D035	"true == true == true"	True	True
+D036	"true == (true == false)"	False	False
+D037	"(true == true) == false"	False	False
+D038	"true == (true != false)"	True	True
+D039	"(true == true) != false"	True	True
+D040	"true != (true == false)"	True	True
+D041	"(true != true) == false"	True	True
+D042	"!true == !(true || false)"	True	True
+D043	"false == false == true"	True	True
+D044	"false == true == false"	True	True
+D045	"true == false == false"	True	True
+D046	"true && true"	True	True
+D047	"true && false"	False	False
+D048	"false && false"	False	False
+D049	"false && true"	False	False
+D050	"true || true"	True	True
+D051	"true || false"	True	True
+D052	"false || false"	False	False
+D053	"false || true"	True	True
+D054	"true || true && false"	True	True
+D055	"(true || true) && false"	False	False
+D056	"true || (true && false)"	True	True
+D057	"true && true || false"	True	True
+D058	"(true && true) || false"	True	True
+D059	"true && (true || false)"	True	True
+D060	"((((((true))))))"	True	True
+D061	"(false || (true == (false || (true == (false || true)))))"	True	True
+D062	"(true) && (true)"	True	True
+D063	"((true) && (true))"	True	True
+D064	"(false != true) && ((true || false) || (true == false))"	True	True
+D065	"-7 != 7"	True	True
+D066	"-7 == -7"	True	True
+D067	"7 <= 7"	True	True
+D068	"7 >= 7"	True	True
+D069	"-7 < 7"	True	True
+D070	"7 > -7"	True	True
+D071	"-7 <= -7"	True	True
+D072	"(10000000000,00000000000 < 10000000000,00000000001)"	not a bool	True
+D073	"\"text123\" == \"text123\""	True	True
+D074	"(\"text123\" == \"text123\") && (7 <= 8)"	True	True
+D075	"-7 && 7"	rejected	throws ArgumentException: String '-7' was not recognized as a valid Boolean.
+D076	"2 < 3 < 4"	rejected	throws Exception: Invalid input:'2 < 3 < 4'! Operator '<' cannot be applied to operands of type 'bool' and 'unknown object'.
+D077	"boom == boom"	rejected	throws ArgumentException: String 'boom' was not recognized as a valid Boolean.
+D078	"\"bla\" == true"	rejected	throws Exception: Invalid input i1:'"bla"' i2:'"bla"'! Operator cannot be applied to operands of type 'string' and 'unknown object'.
+D079	"\"bla\" == \"bla\" == \"bla\""	rejected	throws ArgumentException: String '"bla"' was not recognized as a valid Boolean.
+D080	"boom!"	rejected	throws ArgumentException: String 'boom!' was not recognized as a valid Boolean.
+D081	"(true"	rejected	throws Exception: Invalid input:'(true'! ) expected.
+D082	"true)"	rejected	throws Exception: Invalid input:'true)'! ( expected.
+D083	"()"	rejected	throws Exception: Invalid input! Group has no value ().
+D084	")true("	rejected	throws Exception: Invalid input:')true'! ( expected.
